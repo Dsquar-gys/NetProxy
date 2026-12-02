@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <RootNamespace>NetProxy</RootNamespace>
+        <AssemblyName>NetProxy.Core</AssemblyName>
+        <PackageId>NetProxy.Core</PackageId>
+        <Description>Core abstractions and infrastructure for NetProxy. Provides IProxyClient, IProxyConnector, factory, and DI infrastructure.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions"/>
+    </ItemGroup>
+
+</Project>

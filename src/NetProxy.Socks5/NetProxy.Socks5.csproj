@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <RootNamespace>NetProxy.Socks5</RootNamespace>
+        <AssemblyName>NetProxy.Socks5</AssemblyName>
+        <PackageId>NetProxy.Socks5</PackageId>
+        <Description>SOCKS5 proxy support for NetProxy (RFC 1928 / RFC 1929).</Description>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <ProjectReference Include="..\NetProxy.Core\NetProxy.Core.csproj"/>
+    </ItemGroup>
+
+</Project>
