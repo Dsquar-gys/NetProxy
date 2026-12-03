@@ -5,7 +5,7 @@ using NetProxy.Abstractions;
 namespace NetProxy.Socks5;
 
 /// <summary><see cref="IProxyClient" /> implementation for SOCKS5 proxies.</summary>
-public sealed class Socks5ProxyClient : ProxyClientBase
+public sealed class Socks5ProxyClient : ProxyClientBase, IPlainProxyClient, IUdpProxyClient
 {
   private const    byte               UdpAssociateCommand = 0x03;
   private readonly NetworkCredential? _credentials;
@@ -24,11 +24,17 @@ public sealed class Socks5ProxyClient : ProxyClientBase
 
   public override ProxyCapabilities Capabilities => ProxyCapabilities.Tcp | ProxyCapabilities.Udp;
 
-  public override ValueTask<TcpClient> ConnectTcpAsync( DnsEndPoint       destination,
-                                                        CancellationToken ct = default ) =>
+  public ValueTask<TcpClient> ConnectTcpAsync( DnsEndPoint destination, CancellationToken ct = default ) =>
     _tcpConnector.ConnectAsync( destination, ct );
 
-  public override async ValueTask<IProxyUdpSession> OpenUdpSessionAsync( CancellationToken ct = default )
+  public override async ValueTask<Stream> ConnectStreamAsync( DnsEndPoint       destination,
+                                                              CancellationToken ct )
+  {
+    var tcp = await ConnectTcpAsync( destination, ct ).ConfigureAwait( false );
+    return tcp.GetStream();
+  }
+
+  public async ValueTask<IProxyUdpSession> OpenUdpSessionAsync( CancellationToken ct = default )
   {
     var        control = new TcpClient { NoDelay = true };
     UdpClient? udp     = null;

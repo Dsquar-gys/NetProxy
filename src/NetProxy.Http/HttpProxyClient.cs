@@ -4,18 +4,24 @@ using NetProxy.Abstractions;
 
 namespace NetProxy.Http;
 
-/// <summary>
-///   <see cref="IProxyClient" /> implementation for HTTP CONNECT proxies.
-/// </summary>
-public sealed class HttpProxyClient( ProxyConfiguration configuration ) : ProxyClientBase( Validate( configuration ) )
+/// <summary><see cref="IPlainProxyClient" /> implementation for HTTP CONNECT proxies.</summary>
+public sealed class HttpProxyClient( ProxyConfiguration configuration )
+  : ProxyClientBase( Validate( configuration ) ), IPlainProxyClient
 {
   private readonly HttpConnector _connector =
     new( configuration.Host, configuration.EffectivePort, configuration.Credentials );
 
   public override ProxyCapabilities Capabilities => ProxyCapabilities.Tcp;
 
-  public override ValueTask<TcpClient> ConnectTcpAsync( DnsEndPoint destination, CancellationToken ct = default ) =>
+  public ValueTask<TcpClient> ConnectTcpAsync( DnsEndPoint destination, CancellationToken ct = default ) =>
     _connector.ConnectAsync( destination, ct );
+
+  public override async ValueTask<Stream> ConnectStreamAsync( DnsEndPoint       destination,
+                                                              CancellationToken ct )
+  {
+    var tcp = await ConnectTcpAsync( destination, ct ).ConfigureAwait( false );
+    return tcp.GetStream();
+  }
 
   private static ProxyConfiguration Validate( ProxyConfiguration c )
   {

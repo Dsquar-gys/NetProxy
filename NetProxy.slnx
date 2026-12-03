@@ -8,8 +8,14 @@
   <Folder Name="/Tests/">
     <Project Path="tests/IntegrationTests/IntegrationTests.csproj" />
   </Folder>
+  <Folder Name="/Samples/">
+    <Project Path="samples/NetProxy.Samples.Http/NetProxy.Samples.Http.csproj" />
+    <Project Path="samples/NetProxy.Samples.Shadowsocks/NetProxy.Samples.Shadowsocks.csproj" />
+    <Project Path="samples/NetProxy.Samples.Socks5/NetProxy.Samples.Socks5.csproj" />
+  </Folder>
   <Project Path="src/NetProxy.Core/NetProxy.Core.csproj" />
   <Project Path="src/NetProxy.Http/NetProxy.Http.csproj" />
+  <Project Path="src/NetProxy.Shadowsocks/NetProxy.Shadowsocks.csproj" />
   <Project Path="src/NetProxy.Socks5/NetProxy.Socks5.csproj" />
   <Project Path="src/NetProxy/NetProxy.csproj" />
 </Solution>

@@ -10,6 +10,7 @@
     <ItemGroup>
         <ProjectReference Include="..\NetProxy.Core\NetProxy.Core.csproj"/>
         <ProjectReference Include="..\NetProxy.Http\NetProxy.Http.csproj"/>
+        <ProjectReference Include="..\NetProxy.Shadowsocks\NetProxy.Shadowsocks.csproj"/>
         <ProjectReference Include="..\NetProxy.Socks5\NetProxy.Socks5.csproj"/>
     </ItemGroup>
 

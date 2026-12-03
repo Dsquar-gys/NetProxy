@@ -1,12 +1,10 @@
 using System.Net;
-using System.Net.Sockets;
 using NetProxy.Abstractions;
 
 namespace NetProxy;
 
 /// <summary>
-///   Base class for protocol-specific clients. Delegates transport to
-///   an <see cref="IProxyConnector" /> and provides <see cref="HttpClient" /> creation.
+///   Base class for protocol-specific clients.
 /// </summary>
 public abstract class ProxyClientBase( ProxyConfiguration configuration ) : IProxyClient
 {
@@ -15,12 +13,13 @@ public abstract class ProxyClientBase( ProxyConfiguration configuration ) : IPro
 
   public virtual ProxyCapabilities Capabilities => ProxyCapabilities.Tcp;
 
-  public abstract ValueTask<TcpClient> ConnectTcpAsync( DnsEndPoint       destination,
-                                                        CancellationToken cancellationToken = default );
-
-  public virtual ValueTask<IProxyUdpSession> OpenUdpSessionAsync( CancellationToken cancellationToken = default ) =>
-    throw new NotSupportedException( $"Protocol '{Configuration.Protocol}' does not support UDP. " +
-                                     $"Capabilities: {Capabilities}." );
+  /// <summary>
+  ///   Connects the underlying tunnel and returns the data stream: the raw
+  ///   socket stream for plain protocols, or the encrypted protocol stream for
+  ///   Shadowsocks. Used by <see cref="CreateHttpClient" />.
+  /// </summary>
+  public abstract ValueTask<Stream> ConnectStreamAsync( DnsEndPoint       destination,
+                                                        CancellationToken cancellationToken );
 
   public virtual HttpClient CreateHttpClient( ProxyHttpClientOptions? options = null )
   {
@@ -29,11 +28,7 @@ public abstract class ProxyClientBase( ProxyConfiguration configuration ) : IPro
     var handler = new SocketsHttpHandler
                   {
                     UseProxy = false,
-                    ConnectCallback = async ( ctx, ct ) =>
-                                      {
-                                        var tcp = await ConnectTcpAsync( ctx.DnsEndPoint, ct ).ConfigureAwait( false );
-                                        return tcp.GetStream();
-                                      },
+                    ConnectCallback = ( ctx, ct ) => ConnectStreamAsync( ctx.DnsEndPoint, ct ),
                     ConnectTimeout              = options.ConnectTimeout,
                     PooledConnectionLifetime    = options.PooledConnectionLifetime,
                     PooledConnectionIdleTimeout = options.PooledConnectionIdleTimeout
