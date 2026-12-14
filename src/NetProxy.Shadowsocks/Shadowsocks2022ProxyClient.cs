@@ -6,8 +6,8 @@ using NetProxy.Abstractions;
 
 namespace NetProxy.Shadowsocks;
 
-/// <summary><see cref="IEncryptedProxyClient" /> implementation for Shadowsocks 2022.</summary>
-public sealed class Shadowsocks2022ProxyClient : ProxyClientBase, IEncryptedProxyClient, IUdpProxyClient
+/// <summary><see cref="IStreamProxyClient" /> implementation for Shadowsocks 2022.</summary>
+public sealed class Shadowsocks2022ProxyClient : ProxyClientBase, IUdpProxyClient
 {
   private const byte TypeClient       = 0x00;
   private const int  MaxPaddingLength = 900;

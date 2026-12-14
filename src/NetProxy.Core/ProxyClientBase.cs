@@ -4,9 +4,9 @@ using NetProxy.Abstractions;
 namespace NetProxy;
 
 /// <summary>
-///   Base class for protocol-specific clients.
+///   Base class for stream-based (TCP) proxy clients.
 /// </summary>
-public abstract class ProxyClientBase( ProxyConfiguration configuration ) : IProxyClient
+public abstract class ProxyClientBase( ProxyConfiguration configuration ) : IStreamProxyClient
 {
   public ProxyConfiguration Configuration { get; } =
     configuration ?? throw new ArgumentNullException( nameof( configuration ) );

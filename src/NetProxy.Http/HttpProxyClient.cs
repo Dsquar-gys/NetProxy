@@ -4,9 +4,9 @@ using NetProxy.Abstractions;
 
 namespace NetProxy.Http;
 
-/// <summary><see cref="IPlainProxyClient" /> implementation for HTTP CONNECT proxies.</summary>
+/// <summary><see cref="ITcpProxyClient" /> implementation for HTTP CONNECT proxies.</summary>
 public sealed class HttpProxyClient( ProxyConfiguration configuration )
-  : ProxyClientBase( Validate( configuration ) ), IPlainProxyClient
+  : ProxyClientBase( Validate( configuration ) ), ITcpProxyClient
 {
   private readonly HttpConnector _connector =
     new( configuration.Host, configuration.EffectivePort, configuration.Credentials );

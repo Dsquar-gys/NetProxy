@@ -5,7 +5,7 @@ using NetProxy.Abstractions;
 namespace NetProxy.Socks5;
 
 /// <summary><see cref="IProxyClient" /> implementation for SOCKS5 proxies.</summary>
-public sealed class Socks5ProxyClient : ProxyClientBase, IPlainProxyClient, IUdpProxyClient
+public sealed class Socks5ProxyClient : ProxyClientBase, ITcpProxyClient, IUdpProxyClient
 {
   private const    byte               UdpAssociateCommand = 0x03;
   private readonly NetworkCredential? _credentials;
