@@ -3,6 +3,7 @@
 public readonly record struct ProxyProtocol( string Name, int? DefaultPort = null )
 {
   public static readonly ProxyProtocol Http   = new( "http", 80 );
+  public static readonly ProxyProtocol Socks4 = new( "socks4", 1080 );
   public static readonly ProxyProtocol Socks5 = new( "socks5", 1080 );
   public static readonly ProxyProtocol Shadowsocks2022 = new( "shadowsocks-2022", 8388 );
 

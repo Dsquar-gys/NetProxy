@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <RootNamespace>NetProxy.Socks4</RootNamespace>
+        <AssemblyName>NetProxy.Socks4</AssemblyName>
+        <PackageId>NetProxy.Socks4</PackageId>
+        <Description>SOCKS4/SOCKS4a proxy support for NetProxy.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\NetProxy.Core\NetProxy.Core.csproj"/>
+    </ItemGroup>
+
+</Project>
