@@ -9,6 +9,7 @@ A universal .NET library for connecting through proxy servers — **HTTP CONNECT
 - **Multi-targets** `net10.0` and `net11.0`.
 - **Trim-friendly core** — protocol discovery is a plain dictionary, no scanning and no `Activator`.
 - **First-class `TcpClient`** for plain proxies (hand it to WTelegramClient, Npgsql, or any `TcpClient`-based API) and a **`Stream`** for encrypted ones.
+- **Streaming UDP** — a `Channel`-backed `IProxyUdpTunnel` for single-peer flows, plus a generic `UdpTunnel<T>` for strongly-typed messages.
 
 ## Supported protocols
 
@@ -85,6 +86,43 @@ var datagram = await udp.ReceiveAsync();
 Console.WriteLine($"reply from {datagram.Source}: {datagram.Data.Length} bytes");
 ```
 
+### UDP tunnel to a single target
+
+For the common case of talking to one peer, bind the tunnel to a destination so you don't repeat the address on every call:
+
+```csharp
+var client = new Socks5ProxyClient(config);
+await using var tunnel = await client.OpenUdpTunnelAsync(new DnsEndPoint("8.8.8.8", 53));
+
+await tunnel.SendAsync(payload);                       // no destination parameter
+
+await foreach (var datagram in tunnel.Incoming.ReadAllAsync())
+    Console.WriteLine($"{datagram.Length} bytes");
+```
+
+`IProxyUdpTunnel` is backed by a `System.Threading.Channel`, so incoming datagrams are buffered by a background pump and streamed to you (`await foreach`), even while your code is busy.
+
+### Strongly-typed messages
+
+The wire is bytes, so a typed layer serializes on top. Provide an `IUdpMessageCodec<T>` and get `SendAsync(T)` / `ReadAllAsync()`:
+
+```csharp
+sealed class JsonCodec<T> : IUdpMessageCodec<T>
+{
+    public byte[] Encode(T m) => JsonSerializer.SerializeToUtf8Bytes(m);
+    public T Decode(ReadOnlyMemory<byte> p) => JsonSerializer.Deserialize<T>(p.Span)!;
+}
+
+var tunnel = await client.OpenUdpTunnelAsync(target, new JsonCodec<Person>());
+
+await tunnel.SendAsync(new Person("Alice", 30));
+
+await foreach (var person in tunnel.ReadAllAsync())
+    Console.WriteLine($"{person.Name} is {person.Age}");
+```
+
+`IUdpMessageCodec<T>` is the serializer boundary — any serializer (System.Text.Json, MessagePack, protobuf, a hand-rolled format) plugs in as a codec.
+
 ## Configuration
 
 `ProxyConfiguration` is an immutable record:
@@ -158,6 +196,11 @@ IProxyClient                  Configuration, Capabilities
 - **`IStreamProxyClient`** — any protocol that can produce a stream tunnel (every TCP protocol); this is what can build an `HttpClient`.
 - **`ITcpProxyClient`** — plain protocols that can also hand out a raw `TcpClient` (HTTP, SOCKS4, SOCKS5).
 - **`IUdpProxyClient`** — protocols with UDP support (SOCKS5, Shadowsocks 2022).
+
+Two convenience layers sit on top of the UDP session:
+
+- **`IProxyUdpTunnel`** — a UDP session bound to a single target: `SendAsync(data)` (no address) plus a `ChannelReader<byte[]>` of incoming payloads.
+- **`UdpTunnel<T>`** + **`IUdpMessageCodec<T>`** — a strongly-typed wrapper that encodes/decodes `T` ↔ `byte[]`, giving `SendAsync(T)` and `await foreach (T msg in …)`.
 
 ## Adding a protocol
 

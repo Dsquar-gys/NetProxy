@@ -9,6 +9,8 @@
 
 *.env
 tests
+compose.yml
+docker
 
 __pycache__
 
