@@ -26,7 +26,7 @@ The meta-package `NetProxy` references all of them.
 ## Installation
 
 ```bash
-dotnet add package NetProxy            # everything
+dotnet add package NetProxy.All            # everything
 # or pick a single protocol
 dotnet add package NetProxy.Socks5
 dotnet add package NetProxy.Shadowsocks
@@ -37,7 +37,7 @@ dotnet add package NetProxy.Shadowsocks
 ### Fetch through a proxy with `HttpClient`
 
 ```csharp
-using NetProxy;
+using NetProxy.All;
 using NetProxy.Socks5;
 
 var config = new ProxyConfiguration
@@ -162,7 +162,7 @@ Each protocol package ships an `AddXxx()` extension, and the core provides the f
 
 ```csharp
 using Microsoft.Extensions.DependencyInjection;
-using NetProxy;
+using NetProxy.All;
 using NetProxy.Abstractions;
 using NetProxy.DependencyInjection;
 
