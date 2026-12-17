@@ -14,7 +14,7 @@ public sealed class TrojanProxyClient( ProxyConfiguration configuration )
 
   public override ProxyCapabilities Capabilities => ProxyCapabilities.Tcp;
 
-  public override ValueTask<Stream> ConnectStreamAsync( DnsEndPoint destination, CancellationToken ct ) =>
+  public override ValueTask<Stream> ConnectStreamAsync( DnsEndPoint destination, CancellationToken ct = default ) =>
     _connector.ConnectAsync( destination, ct );
 
   private static ProxyConfiguration Validate( ProxyConfiguration c )

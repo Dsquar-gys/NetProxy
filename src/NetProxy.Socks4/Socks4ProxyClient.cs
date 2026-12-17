@@ -17,7 +17,7 @@ public sealed class Socks4ProxyClient( ProxyConfiguration configuration )
     _connector.ConnectAsync( destination, ct );
 
   public override async ValueTask<Stream> ConnectStreamAsync( DnsEndPoint       destination,
-                                                              CancellationToken ct )
+                                                              CancellationToken ct = default )
   {
     var tcp = await ConnectTcpAsync( destination, ct ).ConfigureAwait( false );
     return tcp.GetStream();

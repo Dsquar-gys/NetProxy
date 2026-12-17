@@ -19,7 +19,7 @@ public abstract class ProxyClientBase( ProxyConfiguration configuration ) : IStr
   ///   Shadowsocks. Used by <see cref="CreateHttpClient" />.
   /// </summary>
   public abstract ValueTask<Stream> ConnectStreamAsync( DnsEndPoint       destination,
-                                                        CancellationToken cancellationToken );
+                                                        CancellationToken cancellationToken = default );
 
   public virtual HttpClient CreateHttpClient( ProxyHttpClientOptions? options = null )
   {

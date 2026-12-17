@@ -28,7 +28,7 @@ public sealed class Socks5ProxyClient : ProxyClientBase, ITcpProxyClient, IUdpPr
     _tcpConnector.ConnectAsync( destination, ct );
 
   public override async ValueTask<Stream> ConnectStreamAsync( DnsEndPoint       destination,
-                                                              CancellationToken ct )
+                                                              CancellationToken ct = default )
   {
     var tcp = await ConnectTcpAsync( destination, ct ).ConfigureAwait( false );
     return tcp.GetStream();
