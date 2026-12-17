@@ -11,6 +11,7 @@
 tests
 compose.yml
 docker
+lib
 
 __pycache__
 
