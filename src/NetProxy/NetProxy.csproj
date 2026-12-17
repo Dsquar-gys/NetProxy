@@ -16,4 +16,8 @@
         <ProjectReference Include="..\NetProxy.Trojan\NetProxy.Trojan.csproj"/>
     </ItemGroup>
 
+    <PropertyGroup>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+    </PropertyGroup>
+
 </Project>
