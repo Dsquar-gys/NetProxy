@@ -5,8 +5,10 @@
         <AssemblyName>NetProxy</AssemblyName>
         <PackageId>NetProxy</PackageId>
         <Description>Meta-package for NetProxy — HTTP, SOCKS5 and SOCKS4 proxy clients for .NET.</Description>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <IncludeSymbols>false</IncludeSymbols>
     </PropertyGroup>
-    
+
     <ItemGroup>
         <ProjectReference Include="..\NetProxy.Core\NetProxy.Core.csproj"/>
         <ProjectReference Include="..\NetProxy.Http\NetProxy.Http.csproj"/>
@@ -15,9 +17,5 @@
         <ProjectReference Include="..\NetProxy.Socks5\NetProxy.Socks5.csproj"/>
         <ProjectReference Include="..\NetProxy.Trojan\NetProxy.Trojan.csproj"/>
     </ItemGroup>
-
-    <PropertyGroup>
-        <IncludeBuildOutput>false</IncludeBuildOutput>
-    </PropertyGroup>
 
 </Project>
