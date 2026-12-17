@@ -5,7 +5,7 @@ using NetProxy.Socks4.DependencyInjection;
 using NetProxy.Socks5.DependencyInjection;
 using NetProxy.Trojan.DependencyInjection;
 
-namespace NetProxy;
+namespace NetProxy.All;
 
 public static class NetProxyServiceCollectionExtensions
 {

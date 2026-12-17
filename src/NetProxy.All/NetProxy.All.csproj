@@ -1,9 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <RootNamespace>NetProxy</RootNamespace>
-        <AssemblyName>NetProxy</AssemblyName>
-        <PackageId>NetProxy</PackageId>
+        <PackageId>NetProxy.All</PackageId>
         <Description>Meta-package for NetProxy — HTTP, SOCKS5 and SOCKS4 proxy clients for .NET.</Description>
         <IncludeBuildOutput>false</IncludeBuildOutput>
         <IncludeSymbols>false</IncludeSymbols>
