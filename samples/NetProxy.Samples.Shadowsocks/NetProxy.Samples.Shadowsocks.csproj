@@ -2,8 +2,7 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <TargetFramework>net10.0</TargetFramework>
-        <TargetFrameworks></TargetFrameworks>
+        <TargetFramework>net11.0</TargetFramework>
         <RootNamespace>NetProxy.Samples.Shadowsocks</RootNamespace>
         <AssemblyName>NetProxy.Samples.Shadowsocks</AssemblyName>
         <IsPackable>false</IsPackable>

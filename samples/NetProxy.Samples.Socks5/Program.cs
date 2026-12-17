@@ -36,7 +36,7 @@ var proxyConfig = new ProxyConfiguration
 
 Console.WriteLine( $"Fetching {options.TargetUrl} via {proxyConfig.BuildServerString()}" );
 
-await using var client = factory.CreateClient( proxyConfig );
+await using var client = (IStreamProxyClient)factory.CreateClient( proxyConfig );
 using var http        = client.CreateHttpClient( new ProxyHttpClientOptions { ConnectTimeout = TimeSpan.FromSeconds( 15 ) } );
 
 try
