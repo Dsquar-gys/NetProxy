@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <RootNamespace>NetProxy.Trojan</RootNamespace>
+        <AssemblyName>NetProxy.Trojan</AssemblyName>
+        <PackageId>NetProxy.Trojan</PackageId>
+        <Description>Trojan proxy support for NetProxy.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\NetProxy.Core\NetProxy.Core.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BouncyCastle.Cryptography"/>
+    </ItemGroup>
+
+</Project>

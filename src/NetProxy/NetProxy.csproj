@@ -13,6 +13,7 @@
         <ProjectReference Include="..\NetProxy.Shadowsocks\NetProxy.Shadowsocks.csproj"/>
         <ProjectReference Include="..\NetProxy.Socks4\NetProxy.Socks4.csproj"/>
         <ProjectReference Include="..\NetProxy.Socks5\NetProxy.Socks5.csproj"/>
+        <ProjectReference Include="..\NetProxy.Trojan\NetProxy.Trojan.csproj"/>
     </ItemGroup>
 
 </Project>

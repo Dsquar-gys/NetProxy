@@ -18,5 +18,6 @@
   <Project Path="src/NetProxy.Shadowsocks/NetProxy.Shadowsocks.csproj" />
   <Project Path="src/NetProxy.Socks4/NetProxy.Socks4.csproj" />
   <Project Path="src/NetProxy.Socks5/NetProxy.Socks5.csproj" />
+  <Project Path="src/NetProxy.Trojan/NetProxy.Trojan.csproj" />
   <Project Path="src/NetProxy/NetProxy.csproj" />
 </Solution>
